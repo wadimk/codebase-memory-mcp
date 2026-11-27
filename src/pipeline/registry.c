@@ -5126,7 +5126,8 @@ cbm_resolution_t cbm_registry_resolve_lang(const cbm_registry_t *r, const char *
         char folded[CBM_SZ_512];
         ascii_lower_copy(folded, sizeof(folded), callee_name);
         return registry_resolve_scoped(r, folded, module_qn, import_map_keys, import_map_vals,
-                                       import_map_count, lang_scope_len(module_qn, lang), false);
+                                       import_map_count, lang_scope_len(module_qn, lang), false,
+                                       CBM_LANG_COUNT, false);
     }
     return registry_resolve_scoped(r, callee_name, module_qn, import_map_keys, import_map_vals,
                                    import_map_count, lang_scope_len(module_qn, lang), false,
@@ -5156,7 +5157,8 @@ static cbm_resolution_t resolve_call_lang(const cbm_registry_t *r, const char *c
         char folded[CBM_SZ_512];
         ascii_lower_copy(folded, sizeof(folded), callee_name);
         return registry_resolve_scoped(r, folded, module_qn, import_map_keys, import_map_vals,
-                                       import_map_count, lang_scope_len(module_qn, lang), false);
+                                       import_map_count, lang_scope_len(module_qn, lang), false,
+                                       lang, caller_test);
     }
     return registry_resolve_scoped(r, callee_name, module_qn, import_map_keys, import_map_vals,
                                    import_map_count, lang_scope_len(module_qn, lang), skip_members,
