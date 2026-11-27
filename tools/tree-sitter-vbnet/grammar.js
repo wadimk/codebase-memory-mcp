@@ -179,12 +179,18 @@ module.exports = grammar({
         $._terminator
       ),
 
+    // VB gives each attribute in an assembly/module-level block its own
+    // optional target prefix: generated code writes
+    // `<Assembly: A(...), _\n Assembly: B(...)>`, one bracket pair with the
+    // target repeated per attribute. The first attribute keeps its target
+    // required — that is what sets the section apart from an attribute_list.
     global_attribute_section: ($) =>
       seq(
         "<",
-        field("target", $.attribute_target),
-        ":",
-        commaSep1($.attribute),
+        seq(field("target", $.attribute_target), ":", $.attribute),
+        repeat(
+          seq(",", optional(seq(field("target", $.attribute_target), ":")), $.attribute)
+        ),
         ">",
         $._terminator
       ),

@@ -488,3 +488,75 @@ End Module
           (comment))
         (finally_block
           (comment))))))
+
+==================
+Assembly Attributes Repeated Target Multiline
+==================
+
+<Assembly: System.Reflection.AssemblyVersionAttribute("2.9.0.0"),  _
+ Assembly: System.Reflection.AssemblyFileVersionAttribute("2.8.0.16"),  _
+ Assembly: System.Reflection.AssemblyInformationalVersionAttribute("2.9.0.0")>
+
+Namespace Repro
+    Public Class Thing
+        Public Function Describe() As String
+            Return "ok"
+        End Function
+    End Class
+End Namespace
+
+---
+
+(source_file
+  (empty_statement)
+  (global_attribute_section
+    (attribute_target)
+    (attribute
+      (qualified_name
+        (qualified_name
+          (simple_name
+            (identifier))
+          (simple_name
+            (identifier)))
+        (simple_name
+          (identifier)))
+      (attribute_argument_list
+        (string_literal)))
+    (attribute_target)
+    (attribute
+      (qualified_name
+        (qualified_name
+          (simple_name
+            (identifier))
+          (simple_name
+            (identifier)))
+        (simple_name
+          (identifier)))
+      (attribute_argument_list
+        (string_literal)))
+    (attribute_target)
+    (attribute
+      (qualified_name
+        (qualified_name
+          (simple_name
+            (identifier))
+          (simple_name
+            (identifier)))
+        (simple_name
+          (identifier)))
+      (attribute_argument_list
+        (string_literal))))
+  (namespace_declaration
+    (simple_name
+      (identifier))
+    (class_declaration
+      (member_modifier)
+      (identifier)
+      (method_declaration
+        (member_modifier)
+        (identifier)
+        (parameter_list)
+        (as_clause
+          (predefined_type))
+        (return_statement
+          (string_literal))))))
