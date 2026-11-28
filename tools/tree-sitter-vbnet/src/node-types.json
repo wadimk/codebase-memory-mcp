@@ -1001,6 +1001,16 @@
     "type": "as_clause",
     "named": true,
     "fields": {
+      "attributes": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "attribute_list",
+            "named": true
+          }
+        ]
+      },
       "declared_type": {
         "multiple": false,
         "required": false,

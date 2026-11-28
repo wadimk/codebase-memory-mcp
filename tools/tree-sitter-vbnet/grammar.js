@@ -850,6 +850,8 @@ module.exports = grammar({
     as_clause: ($) =>
       seq(
         ci("As"),
+        // Attributes may qualify the declared type: `As <Attr(...)> Type`.
+        repeat(field("attributes", $.attribute_list)),
         choice(
           $.object_creation_expression,
           field("declared_type", $._type)
@@ -1609,7 +1611,8 @@ module.exports = grammar({
 
     select_statement: $ => prec(2, seq(
       ci('Select'),
-      ci('Case'),
+      // Generated code also writes `Select expr` without the Case keyword.
+      optional(ci('Case')),
       field('expression', $._expression),
       $._block_terminator,
       repeat($.case_clause),

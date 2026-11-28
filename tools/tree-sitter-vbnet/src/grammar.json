@@ -5366,6 +5366,17 @@
           "value": "[aA][sS]"
         },
         {
+          "type": "REPEAT",
+          "content": {
+            "type": "FIELD",
+            "name": "attributes",
+            "content": {
+              "type": "SYMBOL",
+              "name": "attribute_list"
+            }
+          }
+        },
+        {
           "type": "CHOICE",
           "members": [
             {
@@ -10274,8 +10285,16 @@
             "value": "[sS][eE][lL][eE][cC][tT]"
           },
           {
-            "type": "PATTERN",
-            "value": "[cC][aA][sS][eE]"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[cC][aA][sS][eE]"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
           },
           {
             "type": "FIELD",

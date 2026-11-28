@@ -807,3 +807,44 @@ End Module
               (integer_literal)))))
       (return_statement
         (identifier)))))
+
+==================
+As Clause Attribute
+==================
+
+Module Probe
+    Public Function GetItem() As <System.Xml.Serialization.XmlElementAttribute("ItemInfo")> CatalogItem
+        Return Nothing
+    End Function
+End Module
+
+---
+
+(source_file
+  (empty_statement)
+  (module_declaration
+    (identifier)
+    (method_declaration
+      (member_modifier)
+      (identifier)
+      (parameter_list)
+      (as_clause
+        (attribute_list
+          (attribute
+            (qualified_name
+              (qualified_name
+                (qualified_name
+                  (simple_name
+                    (identifier))
+                  (simple_name
+                    (identifier)))
+                (simple_name
+                  (identifier)))
+              (simple_name
+                (identifier)))
+            (attribute_argument_list
+              (string_literal))))
+        (simple_name
+          (identifier)))
+      (return_statement
+        (nothing_literal)))))
